@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  /* Charcoal / slate-navy — roof slate after rain */
+  --color-ink-950: #0a1016;
+  --color-ink-900: #101922;
+  --color-ink-800: #18232e;
+  --color-ink-700: #243241;
+  --color-ink-600: #3a4a5a;
+  --color-ink-500: #5b6b7b;
+  --color-ink-400: #8693a0;
+  --color-ink-300: #b4bdc6;
+
+  /* Warm stone — Yorkshire sandstone */
+  --color-sand-50: #faf8f4;
+  --color-sand-100: #f3efe8;
+  --color-sand-200: #e6dfd3;
+  --color-sand-300: #d3c8b6;
+
+  /* Burnished copper accent — flashing & clay */
+  --color-copper-300: #f0b788;
+  --color-copper-400: #e39a60;
+  --color-copper-500: #d98345;
+  --color-copper-600: #b8652a;
+  --color-copper-700: #93491a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink-800 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-copper-500 text-ink-950;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper-500);
+    outline-offset: 3px;
+  }
+
+  dialog::backdrop {
+    background: rgb(10 16 22 / 0.82);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-stretch: 86%;
+    letter-spacing: -0.02em;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.22em] uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-current opacity-70;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 font-semibold;
+  }
+  .link-arrow svg {
+    @apply transition-transform duration-200 ease-out-quart;
+  }
+  .link-arrow:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* Roof-pitch chevron divider used to transition between sections */
+.pitch-top {
+  clip-path: polygon(0 3.5vw, 50% 0, 100% 3.5vw, 100% 100%, 0 100%);
+}
+
+/* Scroll-linked reveal: progressive enhancement, no JS, content is never hidden
+   in browsers without scroll-driven animation support. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 0.9s var(--ease-out-quart) both;
+  }
+  .hero-zoom {
+    animation: hero-zoom 2.4s var(--ease-out-quart) both;
+  }
+}
+
+/* Dialog open animation */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: hero-in 0.35s var(--ease-out-quart);
+  }
+}
+
+@utility btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[3px] px-6 text-[0.95rem] font-semibold tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-out-quart select-none;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+@utility btn-primary {
+    @apply btn bg-copper-500 text-ink-950 shadow-[0_10px_30px_-12px_rgb(217_131_69/0.7)] hover:bg-copper-400;
+}
+@utility btn-ghost-light {
+    @apply btn border border-white/30 text-white hover:border-white/70 hover:bg-white/5;
+}
+@utility btn-dark {
+    @apply btn bg-ink-900 text-white hover:bg-ink-700;
+}
